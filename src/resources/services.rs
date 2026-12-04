@@ -1508,8 +1508,18 @@ impl ServicesResource {
         self.transport.post(&path, body).await
     }
 
-    /// Generated `POST /services/[id]/subscription/withdraw`.
+    /// Generated `GET /services/[id]/subscription/withdraw`.
     pub async fn subscription_withdraw(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/subscription/withdraw", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /services/[id]/subscription/withdraw`.
+    pub async fn post_subscription_withdraw(
         &self,
         id: &str,
         body: Option<Value>,

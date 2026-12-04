@@ -160,6 +160,22 @@ impl BillingResource {
         self.transport.get("/account/contract-partner", query).await
     }
 
+    /// Generated `GET /account/legal-consent`.
+    pub async fn legal_consent(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/legal-consent", query).await
+    }
+
+    /// Generated `POST /account/legal-consent`.
+    pub async fn post_legal_consent(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/account/legal-consent", body).await
+    }
+
     /// Generated `GET /account/legal-documents`.
     pub async fn legal_documents(
         &self,

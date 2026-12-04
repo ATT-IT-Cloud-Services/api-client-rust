@@ -342,6 +342,17 @@ impl PodsResource {
         self.transport.post(&path, body).await
     }
 
+    /// Generated `GET /pods/[id]/revisions/[revisionId]/files`.
+    pub async fn revisions_files(
+        &self,
+        id: &str,
+        revision_id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/revisions/{}/files", encode_path(id), encode_path(revision_id));
+        self.transport.get(&path, query).await
+    }
+
     /// Generated `GET /pods/[id]/schedules`.
     pub async fn schedules(
         &self,
@@ -370,6 +381,37 @@ impl PodsResource {
     ) -> Result<Value, IgniteError> {
         let path = format!("/pods/{}/stats", encode_path(id));
         self.transport.get(&path, query).await
+    }
+
+    /// Generated `DELETE /pods/[id]/storage`.
+    pub async fn delete_storage(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/storage", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/[id]/storage`.
+    pub async fn storage(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/storage", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/[id]/storage`.
+    pub async fn post_storage(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/storage", encode_path(id));
+        self.transport.post(&path, body).await
     }
 
     /// Generated `POST /pods/[id]/transfer`.
@@ -574,6 +616,22 @@ impl PodsResource {
         self.transport.post("/pods/notifications", body).await
     }
 
+    /// Generated `GET /pods/onboarding`.
+    pub async fn onboarding(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/pods/onboarding", query).await
+    }
+
+    /// Generated `POST /pods/onboarding`.
+    pub async fn post_onboarding(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/pods/onboarding", body).await
+    }
+
     /// Generated `GET /pods/packages`.
     pub async fn packages(
         &self,
@@ -588,6 +646,14 @@ impl PodsResource {
         body: Option<Value>,
     ) -> Result<Value, IgniteError> {
         self.transport.post("/pods/packages", body).await
+    }
+
+    /// Generated `GET /pods/prices`.
+    pub async fn prices(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/pods/prices", query).await
     }
 
     /// Generated `GET /pods/projects`.
@@ -962,6 +1028,16 @@ impl PodsResource {
         self.transport.post(&path, body).await
     }
 
+    /// Generated `GET /pods/projects/[id]/proxy`.
+    pub async fn projects_proxy(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/proxy", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
     /// Generated `GET /pods/projects/[id]/reference`.
     pub async fn projects_reference(
         &self,
@@ -970,6 +1046,26 @@ impl PodsResource {
     ) -> Result<Value, IgniteError> {
         let path = format!("/pods/projects/{}/reference", encode_path(id));
         self.transport.get(&path, query).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/relays`.
+    pub async fn projects_relays(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/relays", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/relays`.
+    pub async fn post_projects_relays(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/relays", encode_path(id));
+        self.transport.post(&path, body).await
     }
 
     /// Generated `DELETE /pods/projects/[id]/runtime-groups`.
@@ -1032,6 +1128,58 @@ impl PodsResource {
     ) -> Result<Value, IgniteError> {
         let path = format!("/pods/projects/{}/storage-backends", encode_path(id));
         self.transport.post(&path, body).await
+    }
+
+    /// Generated `DELETE /pods/projects/[id]/storage-targets`.
+    pub async fn delete_projects_storage_targets(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/storage-targets", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/storage-targets`.
+    pub async fn projects_storage_targets(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/storage-targets", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/storage-targets`.
+    pub async fn post_projects_storage_targets(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/storage-targets", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `DELETE /pods/projects/[id]/storage-targets/objects`.
+    pub async fn delete_projects_storage_targets_objects(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/storage-targets/objects", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/storage-targets/objects`.
+    pub async fn projects_storage_targets_objects(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/storage-targets/objects", encode_path(id));
+        self.transport.get(&path, query).await
     }
 
     /// Generated `GET /pods/projects/[id]/templates`.
@@ -1146,6 +1294,14 @@ impl PodsResource {
         query: Option<HashMap<String, String>>,
     ) -> Result<Value, IgniteError> {
         self.transport.get("/pods/registry", query).await
+    }
+
+    /// Generated `GET /pods/requirements`.
+    pub async fn requirements(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/pods/requirements", query).await
     }
 
     /// Generated `GET /pods/ssh-keys`.

@@ -74,6 +74,22 @@ impl WalletResource {
     }
 
     // <generated-openapi>
+    /// Generated `GET /wallet/bank-reference`.
+    pub async fn bank_reference(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/wallet/bank-reference", query).await
+    }
+
+    /// Generated `POST /wallet/bank-reference`.
+    pub async fn post_bank_reference(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/wallet/bank-reference", body).await
+    }
+
     /// Generated `GET /wallet/payout-request`.
     pub async fn payout_request(
         &self,

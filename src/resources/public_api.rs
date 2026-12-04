@@ -116,6 +116,19 @@ impl PublicApiResource {
         self.transport.get("/public/footer-proxy/status-pulse", query).await
     }
 
+    /// `GET /public/holiday-calendar`: offline EU holiday locations and next holiday.
+    ///
+    /// Optional query keys: `country`, `state`, `region`, `lang`, `timezone`.
+    /// Returns `success`, `countries`, `states`, `regions` (code/name arrays) and
+    /// `nextHoliday` (date/name with optional nameDe/nameEn, or null).
+    /// Without a country, only countries are populated and nextHoliday is null.
+    pub async fn holiday_calendar(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/holiday-calendar", query).await
+    }
+
     /// Generated `GET /public/legal/[doc]`.
     pub async fn legal(
         &self,
@@ -224,9 +237,12 @@ impl PublicApiResource {
         self.transport.post("/public/setup/complete", body).await
     }
 
-
-
     /// Generated `GET /public/support-hours`.
+    ///
+    /// `supportHours` retains timezone, weekdays, saturday, sunday, holidaysEnabled
+    /// and holidays (ISO calendar dates). Optional fields: holidayHours (empty means
+    /// closed), holidayCountry, holidayState, holidayRegion and nextHoliday
+    /// (date/name with optional nameDe/nameEn, or null).
     pub async fn support_hours(
         &self,
         query: Option<HashMap<String, String>>,

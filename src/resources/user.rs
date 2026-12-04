@@ -169,6 +169,89 @@ impl UserResource {
         self.transport.post("/user/change-email/verify-old", body).await
     }
 
+    /// Generated `GET /user/data-export`.
+    pub async fn data_export(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/user/data-export", query).await
+    }
+
+    /// Generated `POST /user/data-export`.
+    pub async fn post_data_export(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/user/data-export", body).await
+    }
+
+    /// Generated `DELETE /user/data-export/[id]`.
+    pub async fn delete_data_export(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/user/data-export/{}", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /user/data-export/[id]`.
+    pub async fn get_data_export(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/user/data-export/{}", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `GET /user/data-switch`.
+    pub async fn data_switch(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/user/data-switch", query).await
+    }
+
+    /// Generated `POST /user/data-switch`.
+    pub async fn post_data_switch(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/user/data-switch", body).await
+    }
+
+    /// Generated `GET /user/data-switch/[id]`.
+    pub async fn get_data_switch(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/user/data-switch/{}", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `PATCH /user/data-switch/[id]`.
+    pub async fn update_data_switch(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/user/data-switch/{}", encode_path(id));
+        self.transport.patch(&path, body).await
+    }
+
+    /// Generated `GET /user/data-switch/[id]/receipt`.
+    pub async fn data_switch_receipt(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/user/data-switch/{}/receipt", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
     /// Generated `POST /user/date-of-birth`.
     pub async fn date_of_birth(
         &self,
