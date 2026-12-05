@@ -222,6 +222,7 @@ impl PublicApiResource {
     }
 
     /// Generated `POST /public/setup/assets`.
+    #[deprecated(note = "Appearance is theme-owned; returns appearanceManagedByTheme (status 410).")]
     pub async fn setup_assets(
         &self,
         body: Option<Value>,
