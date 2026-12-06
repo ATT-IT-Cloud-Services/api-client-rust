@@ -2603,6 +2603,11 @@ pub const YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT: &str = "yourAc
 pub const YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER: &str = "yourEmailIsNotAuthorizedForThisOffer";
 pub const ZONE_HANDLE_NOT_SUPPORTED: &str = "zoneHandleNotSupported";
 pub const APPEARANCE_MANAGED_BY_THEME: &str = "appearanceManagedByTheme";
+pub const QONTO_UNAUTHORIZED: &str = "qontoUnauthorized";
+pub const QONTO_OAUTH_NOT_CONFIGURED: &str = "qontoOauthNotConfigured";
+pub const QONTO_OAUTH_REQUIRED: &str = "qontoOauthRequired";
+pub const QONTO_OAUTH_FAILED: &str = "qontoOauthFailed";
+pub const QONTO_OAUTH_STATE_INVALID: &str = "qontoOauthStateInvalid";
 
 pub const ALL_API_ERROR_CODES: &[&str] = &[
     A_COMPLETE_ADDRESS_IS_REQUIRED,
@@ -5207,4 +5212,9 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER,
     ZONE_HANDLE_NOT_SUPPORTED,
     APPEARANCE_MANAGED_BY_THEME,
+    QONTO_UNAUTHORIZED,
+    QONTO_OAUTH_NOT_CONFIGURED,
+    QONTO_OAUTH_REQUIRED,
+    QONTO_OAUTH_FAILED,
+    QONTO_OAUTH_STATE_INVALID,
 ];
