@@ -464,6 +464,37 @@ impl PodsResource {
         self.transport.post(&path, body).await
     }
 
+    /// Generated `DELETE /pods/[id]/web-addresses`.
+    pub async fn delete_web_addresses(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/web-addresses", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/[id]/web-addresses`.
+    pub async fn web_addresses(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/web-addresses", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/[id]/web-addresses`.
+    pub async fn post_web_addresses(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/{}/web-addresses", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
     /// Generated `GET /pods/access`.
     pub async fn access(
         &self,
