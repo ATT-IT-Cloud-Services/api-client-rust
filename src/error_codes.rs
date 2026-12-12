@@ -52,6 +52,7 @@ pub const ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED: &str = "adminCancellationIsAl
 pub const ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED2: &str = "adminCancellationIsAlreadyScheduled2";
 pub const ADMIN_GRANT_NO_PAYMENT_REQUIRED: &str = "adminGrantNoPaymentRequired";
 pub const ADMIN_INVOICES_EXCLUDED: &str = "adminInvoicesExcluded";
+pub const ADMIN_ORDERS_HAVE_NO_ACCOUNTING_DOCUMENT: &str = "adminOrdersHaveNoAccountingDocument";
 pub const ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE: &str = "adminOrdersHaveNoLexwareInvoice";
 pub const ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE2: &str = "adminOrdersHaveNoLexwareInvoice2";
 pub const ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE: &str = "adminScheduledPercentDiscountAdditionalMonthsAfterFirstDiscounte";
@@ -913,6 +914,7 @@ pub const EVENT_IS_NOT_ACTIVE: &str = "eventIsNotActive";
 pub const EVENT_ITEM_MUST_BE_BETWEEN1_AND_TOTAL: &str = "eventItemMustBeBetween1AndTotal";
 pub const EVENT_NOT_FOUND: &str = "eventNotFound";
 pub const EVENT_NOT_FOUND2: &str = "eventNotFound2";
+pub const EXISTING_PROVIDER_DOCUMENT_CANNOT_BE_REPLACED_AUTOMATICALLY: &str = "existingProviderDocumentCannotBeReplacedAutomatically";
 pub const EXISTING_RESERVATIONS_IP_S_ALREADY_RESERVED: &str = "existingReservationsIpSAlreadyReserved";
 pub const EXPIRED: &str = "expired";
 pub const EXPIRY_DATE_MUST_BE_IN_THE_FUTURE: &str = "expiryDateMustBeInTheFuture";
@@ -1391,6 +1393,7 @@ pub const INVOICE_PAYMENT_BLOCKED_FOR_ACCOUNT: &str = "invoicePaymentBlockedForA
 pub const INVOICE_SETTLEMENT_FAILED: &str = "invoiceSettlementFailed";
 pub const INVOICE_WAS_NOT_PAID: &str = "invoiceWasNotPaid";
 pub const INVOICE_WAS_VOIDED_AND_CANNOT_BE_PAID: &str = "invoiceWasVoidedAndCannotBePaid";
+pub const INVOICING_API_NOT_ENABLED: &str = "invoicingApiNotEnabled";
 pub const INVOICING_PROVIDER_OPERATION_UNSUPPORTED: &str = "invoicingProviderOperationUnsupported";
 pub const IP_ADDRESS_REQUIRED: &str = "ipAddressRequired";
 pub const IP_ALLOCATION_FAILED: &str = "ipAllocationFailed";
@@ -1615,6 +1618,7 @@ pub const NEW_LEXWARE_INVOICE_COULD_NOT_BE_CREATED_SEE_ACTIVITY_LOG_LEXWARE_LOGS
 pub const NEW_LEXWARE_INVOICE_COULD_NOT_BE_CREATED_SEE_ACTIVITY_LOG_LEXWARE_LOGS_THE2: &str = "newLexwareInvoiceCouldNotBeCreatedSeeActivityLogLexwareLogsThe2";
 pub const NEW_PASSWORD_MUST_BE_AT_LEAST8_CHARACTERS_LONG: &str = "newPasswordMustBeAtLeast8CharactersLong";
 pub const NEW_PASSWORD_MUST_BE_DIFFERENT_FROM_CURRENT_PASSWORD: &str = "newPasswordMustBeDifferentFromCurrentPassword";
+pub const NEW_PROVIDER_DOCUMENT_COULD_NOT_BE_CREATED: &str = "newProviderDocumentCouldNotBeCreated";
 pub const NEW_RESERVATION_COULD_NOT_BE_RESOLVED: &str = "newReservationCouldNotBeResolved";
 pub const NEW_RESERVATION_COULD_NOT_BE_RESOLVED2: &str = "newReservationCouldNotBeResolved2";
 pub const NEW_SIZE_GB_MUST_BE_A_POSITIVE_NUMBER: &str = "newSizeGbMustBeAPositiveNumber";
@@ -2661,6 +2665,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED2,
     ADMIN_GRANT_NO_PAYMENT_REQUIRED,
     ADMIN_INVOICES_EXCLUDED,
+    ADMIN_ORDERS_HAVE_NO_ACCOUNTING_DOCUMENT,
     ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE,
     ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE2,
     ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE,
@@ -3522,6 +3527,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     EVENT_ITEM_MUST_BE_BETWEEN1_AND_TOTAL,
     EVENT_NOT_FOUND,
     EVENT_NOT_FOUND2,
+    EXISTING_PROVIDER_DOCUMENT_CANNOT_BE_REPLACED_AUTOMATICALLY,
     EXISTING_RESERVATIONS_IP_S_ALREADY_RESERVED,
     EXPIRED,
     EXPIRY_DATE_MUST_BE_IN_THE_FUTURE,
@@ -4000,6 +4006,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     INVOICE_SETTLEMENT_FAILED,
     INVOICE_WAS_NOT_PAID,
     INVOICE_WAS_VOIDED_AND_CANNOT_BE_PAID,
+    INVOICING_API_NOT_ENABLED,
     INVOICING_PROVIDER_OPERATION_UNSUPPORTED,
     IP_ADDRESS_REQUIRED,
     IP_ALLOCATION_FAILED,
@@ -4224,6 +4231,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     NEW_LEXWARE_INVOICE_COULD_NOT_BE_CREATED_SEE_ACTIVITY_LOG_LEXWARE_LOGS_THE2,
     NEW_PASSWORD_MUST_BE_AT_LEAST8_CHARACTERS_LONG,
     NEW_PASSWORD_MUST_BE_DIFFERENT_FROM_CURRENT_PASSWORD,
+    NEW_PROVIDER_DOCUMENT_COULD_NOT_BE_CREATED,
     NEW_RESERVATION_COULD_NOT_BE_RESOLVED,
     NEW_RESERVATION_COULD_NOT_BE_RESOLVED2,
     NEW_SIZE_GB_MUST_BE_A_POSITIVE_NUMBER,
