@@ -24,6 +24,14 @@ impl PublicApiResource {
         self.transport.post("/public/abuse", body).await
     }
 
+    /// Generated `GET /public/address-suggest`.
+    pub async fn address_suggest(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/address-suggest", query).await
+    }
+
     /// Generated `GET /public/appearance`.
     pub async fn appearance(
         &self,
