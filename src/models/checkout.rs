@@ -153,6 +153,24 @@ pub struct CartCalculateItem {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CheckoutAdditionalFee {
+    pub rule_id: String,
+    pub name: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    pub interval: String,
+    pub period_key: String,
+    pub period_label: String,
+    pub storage_gb: f64,
+    pub amount_net: f64,
+    pub amount_gross: f64,
+    pub fee_key: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub service_id: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct CartCalculateResponse {
     pub success: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -165,6 +183,8 @@ pub struct CartCalculateResponse {
     pub total: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first_month_amount: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additional_fees: Option<Vec<CheckoutAdditionalFee>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tax_name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]

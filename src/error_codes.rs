@@ -1095,6 +1095,7 @@ pub const FIELD_NAME_MUST_BE_A_VALID_HTTPS_URL: &str = "fieldNameMustBeAValidHtt
 pub const FILE_MANAGEMENT_NOT_AVAILABLE: &str = "fileManagementNotAvailable";
 pub const FIREWALL_NOT_SUPPORTED_FOR_THIS_PROVIDER: &str = "firewallNotSupportedForThisProvider";
 pub const FIREWALL_RULE_NOT_FOUND: &str = "firewallRuleNotFound";
+pub const FIREWALL_RULE_LOCKED: &str = "firewallRuleLocked";
 pub const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED: &str = "firstNameAndLastNameAreRequired";
 pub const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS: &str = "firstNameAndLastNameAreRequiredFields";
 pub const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS2: &str = "firstNameAndLastNameAreRequiredFields2";
@@ -3708,6 +3709,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     FILE_MANAGEMENT_NOT_AVAILABLE,
     FIREWALL_NOT_SUPPORTED_FOR_THIS_PROVIDER,
     FIREWALL_RULE_NOT_FOUND,
+    FIREWALL_RULE_LOCKED,
     FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED,
     FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS,
     FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS2,
