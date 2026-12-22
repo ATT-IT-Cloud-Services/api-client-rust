@@ -84,6 +84,8 @@ pub struct CheckoutBootstrap {
     pub business_billing_config: Option<BusinessBillingConfig>,
     pub family_billing_config: Option<FamilyBillingConfig>,
     pub saved_payment_methods: Option<SavedPaymentMethodsSummary>,
+    #[serde(default)]
+    pub credit_check: Option<Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -252,6 +254,8 @@ pub struct CheckoutSubmitPayload {
     pub newsletter_opt_in: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub credit_check_consent: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

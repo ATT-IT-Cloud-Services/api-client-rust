@@ -627,13 +627,5 @@ impl UserResource {
     ) -> Result<Value, IgniteError> {
         self.transport.get("/user/support-phone", query).await
     }
-
-    /// Generated `POST /user/vat-number/recheck`.
-    pub async fn vat_number_recheck(
-        &self,
-        body: Option<Value>,
-    ) -> Result<Value, IgniteError> {
-        self.transport.post("/user/vat-number/recheck", body).await
-    }
     // </generated-openapi>
 }
