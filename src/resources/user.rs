@@ -4,7 +4,8 @@ use std::collections::HashMap;
 use crate::config::query_params;
 use crate::error::IgniteError;
 use crate::models::{
-    ApiKeysListResponse, AuditLogResponse, CreateApiKeyRequest, CreateApiKeyResponse,
+    ApiKeyInfoResponse, ApiKeysListResponse, AuditLogResponse, CreateApiKeyRequest,
+    CreateApiKeyResponse,
     CreateMcpCredentialRequest, CreateMcpCredentialResponse, GdprExportCheckResponse,
     GdprExportConfirmRequest, McpCredentialsListResponse, SuccessResponse, SupportPinResponse,
 };
@@ -68,6 +69,10 @@ impl UserResource {
     pub async fn revoke_api_key(&self, id: &str) -> Result<SuccessResponse, IgniteError> {
         let query = query_params(&[("id", json!(id))]);
         self.transport.delete("/api-keys", Some(query), None).await
+    }
+
+    pub async fn api_key_info(&self) -> Result<ApiKeyInfoResponse, IgniteError> {
+        self.transport.get("/api-key-info", None).await
     }
 
     pub async fn mcp_credentials(

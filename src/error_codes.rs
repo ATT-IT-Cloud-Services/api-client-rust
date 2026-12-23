@@ -47,6 +47,12 @@ pub const ADDRESS_NOT_FOUND: &str = "addressNotFound";
 pub const ADDRESS_VALIDATION_FAILED: &str = "addressValidationFailed";
 pub const ADMIN_ACCESS_REQUIRED: &str = "adminAccessRequired";
 pub const ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED: &str = "adminAccountsCannotBeSelfDeleted";
+pub const ADMIN_API_TOKEN_EXPIRY_INVALID: &str = "adminApiTokenExpiryInvalid";
+pub const ADMIN_API_TOKEN_INVALID_PERMISSIONS: &str = "adminApiTokenInvalidPermissions";
+pub const ADMIN_API_TOKEN_LIMIT_REACHED: &str = "adminApiTokenLimitReached";
+pub const ADMIN_API_TOKEN_NAME_REQUIRED: &str = "adminApiTokenNameRequired";
+pub const ADMIN_API_TOKEN_NAME_TOO_LONG: &str = "adminApiTokenNameTooLong";
+pub const ADMIN_API_TOKEN_NOT_FOUND: &str = "adminApiTokenNotFound";
 pub const ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION: &str = "adminCancellationCannotBeRevokedViaPatchUseRevokeCancellation";
 pub const ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION2: &str = "adminCancellationCannotBeRevokedViaPatchUseRevokeCancellation2";
 pub const ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED: &str = "adminCancellationIsAlreadyScheduled";
@@ -59,6 +65,9 @@ pub const ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE2: &str = "adminOrdersHaveNoLexwar
 pub const ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE: &str = "adminScheduledPercentDiscountAdditionalMonthsAfterFirstDiscounte";
 pub const ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL: &str = "adminScheduledPercentDiscountMustBeAnObjectOrNull";
 pub const ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100: &str = "adminScheduledPercentDiscountPercentMustBeBetween0And100";
+pub const ADMIN_TOKEN_IP_NOT_ALLOWED: &str = "adminTokenIpNotAllowed";
+pub const ADMIN_TOKEN_MISSING_PERMISSION: &str = "adminTokenMissingPermission";
+pub const ADMIN_TOKEN_SCOPE_DENIED: &str = "adminTokenScopeDenied";
 pub const ADMIN_TWO_FACTOR_REQUIRED: &str = "adminTwoFactorRequired";
 pub const ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT: &str = "adminUpgradeExceedsCategoryLimit";
 pub const ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED: &str = "adminUpgradeMixedDirectionNotAllowed";
@@ -123,12 +132,14 @@ pub const AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_ANOTHER_BACKUP_CAN_ONLY_BE_
 pub const ANALYTICS_GEO_REFRESH_FAILED: &str = "analyticsGeoRefreshFailed";
 pub const API_ERROR_UNKNOWN: &str = "apiErrorUnknown";
 pub const API_KEY_ID_IS_REQUIRED: &str = "apiKeyIdIsRequired";
+pub const API_KEY_IP_NOT_ALLOWED: &str = "apiKeyIpNotAllowed";
 pub const API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT: &str = "apiKeyLimitReachedForYourAccount";
 pub const API_KEY_MISSING_PERMISSION: &str = "apiKeyMissingPermission";
 pub const API_KEY_NOT_FOUND: &str = "apiKeyNotFound";
 pub const API_KEY_NOT_FOUND2: &str = "apiKeyNotFound2";
 pub const API_KEY_REVOKED: &str = "apiKeyRevoked";
 pub const API_KEY_REVOKED_SUCCESSFULLY: &str = "apiKeyRevokedSuccessfully";
+pub const API_KEY_SCOPE_DENIED: &str = "apiKeyScopeDenied";
 pub const APP_KEY_INVALID_FORMAT: &str = "appKeyInvalidFormat";
 pub const APP_KEY_REQUIRED: &str = "appKeyRequired";
 pub const APPEARANCE_ASSET_KEY_INVALID: &str = "appearanceAssetKeyInvalid";
@@ -1266,6 +1277,8 @@ pub const INVALID_ACTION_USE_OPTIONS_OR_VERIFY: &str = "invalidActionUseOptionsO
 pub const INVALID_ACTION_VALID: &str = "invalidActionValid";
 pub const INVALID_ACTION_VALID_ACTIONS_VALUE: &str = "invalidActionValidActionsValue";
 pub const INVALID_ACTION_VALID_VALUE: &str = "invalidActionValidValue";
+pub const INVALID_ADMIN_API_TOKEN_IP_ALLOWLIST: &str = "invalidAdminApiTokenIpAllowlist";
+pub const INVALID_ADMIN_API_TOKEN_SCOPES: &str = "invalidAdminApiTokenScopes";
 pub const INVALID_ADMIN_SCOPE: &str = "invalidAdminScope";
 pub const INVALID_ADMIN_TENANT_GRANTS: &str = "invalidAdminTenantGrants";
 pub const INVALID_AGE_CATEGORY: &str = "invalidAgeCategory";
@@ -1275,6 +1288,7 @@ pub const INVALID_AMOUNT2: &str = "invalidAmount2";
 pub const INVALID_AMOUNT3: &str = "invalidAmount3";
 pub const INVALID_API_KEY: &str = "invalidApiKey";
 pub const INVALID_API_KEY_FORMAT: &str = "invalidApiKeyFormat";
+pub const INVALID_API_KEY_SCOPES: &str = "invalidApiKeyScopes";
 pub const INVALID_APPROX_DELIVERY_MONTH: &str = "invalidApproxDeliveryMonth";
 pub const INVALID_AUDIENCE: &str = "invalidAudience";
 pub const INVALID_BILLING_CYCLE: &str = "invalidBillingCycle";
@@ -1325,6 +1339,7 @@ pub const INVALID_FAMILY_BILLING_MODE: &str = "invalidFamilyBillingMode";
 pub const INVALID_HOSTNAME_FORMAT: &str = "invalidHostnameFormat";
 pub const INVALID_HREF_SCHEME_ONLY_HTTP_S_AND_RELATIVE_URLS_ARE_ALLOWED: &str = "invalidHrefSchemeOnlyHttpSAndRelativeUrlsAreAllowed";
 pub const INVALID_IDEMPOTENCY_KEY: &str = "invalidIdempotencyKey";
+pub const INVALID_IP_ALLOWLIST: &str = "invalidIpAllowlist";
 pub const INVALID_IP_VERIFICATION_CODE: &str = "invalidIpVerificationCode";
 pub const INVALID_IPV4_ADDRESS: &str = "invalidIpv4Address";
 pub const INVALID_IPV4_NEXT_HOP_ADDRESS: &str = "invalidIpv4NextHopAddress";
@@ -2716,6 +2731,12 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     ADDRESS_VALIDATION_FAILED,
     ADMIN_ACCESS_REQUIRED,
     ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED,
+    ADMIN_API_TOKEN_EXPIRY_INVALID,
+    ADMIN_API_TOKEN_INVALID_PERMISSIONS,
+    ADMIN_API_TOKEN_LIMIT_REACHED,
+    ADMIN_API_TOKEN_NAME_REQUIRED,
+    ADMIN_API_TOKEN_NAME_TOO_LONG,
+    ADMIN_API_TOKEN_NOT_FOUND,
     ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION,
     ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION2,
     ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED,
@@ -2728,6 +2749,9 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE,
     ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL,
     ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100,
+    ADMIN_TOKEN_IP_NOT_ALLOWED,
+    ADMIN_TOKEN_MISSING_PERMISSION,
+    ADMIN_TOKEN_SCOPE_DENIED,
     ADMIN_TWO_FACTOR_REQUIRED,
     ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT,
     ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED,
@@ -2792,12 +2816,14 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     ANALYTICS_GEO_REFRESH_FAILED,
     API_ERROR_UNKNOWN,
     API_KEY_ID_IS_REQUIRED,
+    API_KEY_IP_NOT_ALLOWED,
     API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT,
     API_KEY_MISSING_PERMISSION,
     API_KEY_NOT_FOUND,
     API_KEY_NOT_FOUND2,
     API_KEY_REVOKED,
     API_KEY_REVOKED_SUCCESSFULLY,
+    API_KEY_SCOPE_DENIED,
     APP_KEY_INVALID_FORMAT,
     APP_KEY_REQUIRED,
     APPEARANCE_ASSET_KEY_INVALID,
@@ -3935,6 +3961,8 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     INVALID_ACTION_VALID,
     INVALID_ACTION_VALID_ACTIONS_VALUE,
     INVALID_ACTION_VALID_VALUE,
+    INVALID_ADMIN_API_TOKEN_IP_ALLOWLIST,
+    INVALID_ADMIN_API_TOKEN_SCOPES,
     INVALID_ADMIN_SCOPE,
     INVALID_ADMIN_TENANT_GRANTS,
     INVALID_AGE_CATEGORY,
@@ -3944,6 +3972,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     INVALID_AMOUNT3,
     INVALID_API_KEY,
     INVALID_API_KEY_FORMAT,
+    INVALID_API_KEY_SCOPES,
     INVALID_APPROX_DELIVERY_MONTH,
     INVALID_AUDIENCE,
     INVALID_BILLING_CYCLE,
@@ -3994,6 +4023,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     INVALID_HOSTNAME_FORMAT,
     INVALID_HREF_SCHEME_ONLY_HTTP_S_AND_RELATIVE_URLS_ARE_ALLOWED,
     INVALID_IDEMPOTENCY_KEY,
+    INVALID_IP_ALLOWLIST,
     INVALID_IP_VERIFICATION_CODE,
     INVALID_IPV4_ADDRESS,
     INVALID_IPV4_NEXT_HOP_ADDRESS,
