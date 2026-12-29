@@ -61,6 +61,8 @@ pub struct FloatingIpOrderRequest {
     pub ip_version: u64,
     pub billing_cycle: u64,
     pub payment_method: String,
+    /// `terms`, and for private customers `withdrawal`.
+    pub consents: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

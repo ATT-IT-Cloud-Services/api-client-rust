@@ -293,6 +293,158 @@ impl BillingResource {
     ) -> Result<Value, IgniteError> {
         self.transport.get("/netpoints", query).await
     }
+
+    /// Generated `GET /account/consents`.
+    pub async fn consents(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/consents", query).await
+    }
+
+    /// Generated `GET /account/credit-notes`.
+    pub async fn credit_notes(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/credit-notes", query).await
+    }
+
+    /// Generated `GET /account/reseller`.
+    pub async fn reseller(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/reseller", query).await
+    }
+
+    /// Generated `POST /account/reseller`.
+    pub async fn apply_as_reseller(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/account/reseller", body).await
+    }
+
+    /// Generated `PUT /account/reseller/assignments`.
+    pub async fn assign_reseller_resource(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.put("/account/reseller/assignments", body).await
+    }
+
+    /// Generated `GET /account/reseller/customers`.
+    pub async fn reseller_customers(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/reseller/customers", query).await
+    }
+
+    /// Generated `POST /account/reseller/customers`.
+    pub async fn create_reseller_customer(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/account/reseller/customers", body).await
+    }
+
+    /// Generated `DELETE /account/reseller/customers/[id]`.
+    pub async fn remove_reseller_customer(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/reseller/customers/{}", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `PATCH /account/reseller/customers/[id]`.
+    pub async fn update_reseller_customer(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/reseller/customers/{}", encode_path(id));
+        self.transport.patch(&path, body).await
+    }
+
+    /// Generated `GET /account/season-badges`.
+    pub async fn season_badges(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/season-badges", query).await
+    }
+
+    /// Generated `GET /account/trials`.
+    pub async fn trials(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/trials", query).await
+    }
+
+    /// Generated `POST /account/trials`.
+    pub async fn request_trial(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/account/trials", body).await
+    }
+
+    /// Generated `DELETE /account/trials/[id]`.
+    pub async fn cancel_trial(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/trials/{}", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /account/trials/[id]`.
+    pub async fn trial(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/trials/{}", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /account/trials/[id]/extend`.
+    pub async fn extend_trial(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/trials/{}/extend", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `POST /account/trials/[id]/keep`.
+    pub async fn keep_trial(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/account/trials/{}/keep", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `GET /invoices/[id]/e-invoice`.
+    pub async fn e_invoice(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/invoices/{}/e-invoice", encode_path(id));
+        self.transport.get(&path, query).await
+    }
     // </generated-openapi>
 }
 

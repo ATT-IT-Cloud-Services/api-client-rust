@@ -256,6 +256,8 @@ pub struct CheckoutSubmitPayload {
     pub lang: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub credit_check_consent: Option<bool>,
+    /// Required: `terms` and one of `withdrawal`, `withdrawalPreorder`, `withdrawalMixed`.
+    pub consents: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

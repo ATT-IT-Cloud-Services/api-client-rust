@@ -167,6 +167,48 @@ impl WalletResource {
     ) -> Result<Value, IgniteError> {
         self.transport.post("/wallet/vouchers/purchase-with-mollie", body).await
     }
+
+    /// Generated `GET /balance/spending`.
+    pub async fn spending(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/balance/spending", query).await
+    }
+
+    /// Generated `GET /balance/statement`.
+    pub async fn statement(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/balance/statement", query).await
+    }
+
+    /// Generated `GET /balance/topup-options`.
+    pub async fn topup_options(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/balance/topup-options", query).await
+    }
+
+    /// Generated `GET /balance/transactions`.
+    pub async fn transactions(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/balance/transactions", query).await
+    }
+
+    /// Generated `GET /balance/transactions/[id]/document`.
+    pub async fn transactions_document(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/balance/transactions/{}/document", encode_path(id));
+        self.transport.get(&path, query).await
+    }
     // </generated-openapi>
 }
 

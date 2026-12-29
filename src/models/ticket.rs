@@ -5,6 +5,31 @@ use serde_json::Value;
 
 use super::common::{ExtraFields, Pagination};
 
+/// Person who changed the status of a ticket.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TicketEventActor {
+    pub id: String,
+    pub display_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+}
+
+/// One status change of a ticket: who, from what to what, and when.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TicketEvent {
+    pub id: String,
+    pub from_status: String,
+    pub to_status: String,
+    pub created_at: String,
+    /// IANA name of the acting person's time zone.
+    pub timezone: String,
+    pub source: String,
+    /// `None` for automatic changes and deleted accounts.
+    pub actor: Option<TicketEventActor>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ticket {
@@ -16,6 +41,9 @@ pub struct Ticket {
     pub created_at: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
+    /// Status changes in chronological order; only in the detail response.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<TicketEvent>>,
     #[serde(flatten, default)]
     pub extra: ExtraFields,
 }
@@ -101,10 +129,39 @@ pub struct TotalBandwidthResponse {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct MaintenanceUpdate {
+    pub id: String,
+    pub kind: String,
+    pub message: String,
+    pub created_at: String,
+}
+
+/// Planned work or an incident at one of the customer's services.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MaintenanceNotification {
+    pub id: String,
+    pub maintenance_id: String,
+    pub service_id: String,
+    pub service_name: String,
+    pub kind: String,
+    pub phase: String,
+    pub impact: String,
+    pub components: Vec<String>,
+    pub title: String,
+    pub description: Option<String>,
+    pub start_date: String,
+    /// `None` while the end of an incident is unknown.
+    pub end_date: Option<String>,
+    pub updates: Vec<MaintenanceUpdate>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct MaintenanceNotificationsResponse {
     pub success: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub notifications: Option<Vec<HashMap<String, Value>>>,
+    pub notifications: Option<Vec<MaintenanceNotification>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

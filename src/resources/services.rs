@@ -1627,6 +1627,70 @@ impl ServicesResource {
         let path = format!("/services/{}/usage-export", encode_path(id));
         self.transport.post(&path, body).await
     }
+
+    /// Generated `GET /services/[id]/wireguard`.
+    pub async fn wireguard(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `PATCH /services/[id]/wireguard`.
+    pub async fn update_wireguard(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard", encode_path(id));
+        self.transport.patch(&path, body).await
+    }
+
+    /// Generated `POST /services/[id]/wireguard/devices`.
+    pub async fn add_wireguard_device(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard/devices", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `DELETE /services/[id]/wireguard/devices/[deviceId]`.
+    pub async fn delete_wireguard_device(
+        &self,
+        id: &str,
+        device_id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard/devices/{}", encode_path(id), encode_path(device_id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `PATCH /services/[id]/wireguard/devices/[deviceId]`.
+    pub async fn update_wireguard_device(
+        &self,
+        id: &str,
+        device_id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard/devices/{}", encode_path(id), encode_path(device_id));
+        self.transport.patch(&path, body).await
+    }
+
+    /// Generated `GET /services/[id]/wireguard/devices/[deviceId]/config`.
+    pub async fn wireguard_device_config(
+        &self,
+        id: &str,
+        device_id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/services/{}/wireguard/devices/{}/config", encode_path(id), encode_path(device_id));
+        self.transport.get(&path, query).await
+    }
     // </generated-openapi>
 }
 

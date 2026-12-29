@@ -632,5 +632,29 @@ impl UserResource {
     ) -> Result<Value, IgniteError> {
         self.transport.get("/user/support-phone", query).await
     }
+
+    /// Generated `GET /user/invoice-recipient`.
+    pub async fn invoice_recipient(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/user/invoice-recipient", query).await
+    }
+
+    /// Generated `PATCH /user/invoice-recipient`.
+    pub async fn update_invoice_recipient(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.patch("/user/invoice-recipient", body).await
+    }
+
+    /// Generated `POST /user/vat-number/recheck`.
+    pub async fn vat_number_recheck(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/user/vat-number/recheck", body).await
+    }
     // </generated-openapi>
 }

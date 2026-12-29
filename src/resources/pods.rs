@@ -1561,6 +1561,154 @@ impl PodsResource {
         let path = format!("/pods/webhooks/{}/rotate-secret", encode_path(id));
         self.transport.post(&path, body).await
     }
+
+    /// Generated `DELETE /pods/projects/[id]/ipam-networks`.
+    pub async fn delete_projects_ipam_networks(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/ipam-networks`.
+    pub async fn projects_ipam_networks(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/ipam-networks`.
+    pub async fn post_projects_ipam_networks(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `DELETE /pods/projects/[id]/ipam-networks/addresses`.
+    pub async fn delete_projects_ipam_networks_addresses(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks/addresses", encode_path(id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/ipam-networks/addresses`.
+    pub async fn projects_ipam_networks_addresses(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks/addresses", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/ipam-networks/addresses`.
+    pub async fn post_projects_ipam_networks_addresses(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/ipam-networks/addresses", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/managed-databases`.
+    pub async fn projects_managed_databases(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases", encode_path(id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/managed-databases`.
+    pub async fn post_projects_managed_databases(
+        &self,
+        id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases", encode_path(id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `DELETE /pods/projects/[id]/managed-databases/[databaseId]`.
+    pub async fn delete_projects_managed_databases(
+        &self,
+        id: &str,
+        database_id: &str,
+        query: Option<HashMap<String, String>>,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/{}", encode_path(id), encode_path(database_id));
+        self.transport.delete(&path, query, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/managed-databases/[databaseId]`.
+    pub async fn get_projects_managed_databases(
+        &self,
+        id: &str,
+        database_id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/{}", encode_path(id), encode_path(database_id));
+        self.transport.get(&path, query).await
+    }
+
+    /// Generated `PATCH /pods/projects/[id]/managed-databases/[databaseId]`.
+    pub async fn update_projects_managed_databases(
+        &self,
+        id: &str,
+        database_id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/{}", encode_path(id), encode_path(database_id));
+        self.transport.patch(&path, body).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/managed-databases/[databaseId]/bind`.
+    pub async fn projects_managed_databases_bind(
+        &self,
+        id: &str,
+        database_id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/{}/bind", encode_path(id), encode_path(database_id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `POST /pods/projects/[id]/managed-databases/[databaseId]/browse`.
+    pub async fn projects_managed_databases_browse(
+        &self,
+        id: &str,
+        database_id: &str,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/{}/browse", encode_path(id), encode_path(database_id));
+        self.transport.post(&path, body).await
+    }
+
+    /// Generated `GET /pods/projects/[id]/managed-databases/catalogue`.
+    pub async fn projects_managed_databases_catalogue(
+        &self,
+        id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/pods/projects/{}/managed-databases/catalogue", encode_path(id));
+        self.transport.get(&path, query).await
+    }
     // </generated-openapi>
 
 }

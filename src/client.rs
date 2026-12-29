@@ -1,6 +1,6 @@
 use crate::config::IgniteClientConfig;
 use crate::resources::{
-    AuthResource, ServicesResource, BillingResource, CheckoutResource, ShopResource, DashboardResource, DomainsResource, SubdomainsResource, IpManagerResource, SshKeysResource, SupportResource, UserResource, WalletResource, BusinessResource, AffiliatesResource, FamilyResource, ByoipResource, FloatingIpsResource, AddressesResource, AnalyticsResource, BlogPostsResource, ByoasResource, CaseReportsResource, CouponsResource, DocumentsResource, EventsResource, ExtResource, HealthResource, IntegrationsResource, McpResource, NewsletterResource, OpenApiResource, OperationsResource, OrdersResource, PermissionsResource, PingResource, PlusResource, PodsResource, PreordersResource, PublicApiResource, PublicSettingsResource, SepaResource, StorageResource, TeamResource, ThemeAssetsResource, TrafficResource, WebhooksResource,
+    AuthResource, ServicesResource, BillingResource, CheckoutResource, ShopResource, DashboardResource, DomainsResource, SubdomainsResource, IpManagerResource, SshKeysResource, SupportResource, UserResource, WalletResource, BusinessResource, AffiliatesResource, FamilyResource, ByoipResource, FloatingIpsResource, AddressesResource, AnalyticsResource, BlogPostsResource, ByoasResource, CaseReportsResource, CouponsResource, DocumentsResource, EventsResource, ExtResource, GameNodesResource, HealthResource, IntegrationsResource, McpResource, NewsletterResource, OpenApiResource, OperationsResource, OrdersResource, PermissionsResource, PingResource, PlusResource, PodsResource, PreordersResource, PublicApiResource, PublicSettingsResource, SepaResource, StorageResource, TeamResource, ThemeAssetsResource, TrafficResource, WebhooksResource, WebsitesResource, WellKnownResource, WireguardResource,
 };
 use crate::transport::HttpTransport;
 
@@ -38,6 +38,7 @@ pub struct IgniteClient {
     pub documents: DocumentsResource,
     pub events: EventsResource,
     pub ext: ExtResource,
+    pub game_nodes: GameNodesResource,
     pub health: HealthResource,
     pub integrations: IntegrationsResource,
     pub mcp: McpResource,
@@ -58,6 +59,9 @@ pub struct IgniteClient {
     pub theme_assets: ThemeAssetsResource,
     pub traffic: TrafficResource,
     pub webhooks: WebhooksResource,
+    pub websites: WebsitesResource,
+    pub well_known: WellKnownResource,
+    pub wireguard: WireguardResource,
 }
 
 impl IgniteClient {
@@ -95,6 +99,7 @@ impl IgniteClient {
             documents: DocumentsResource::new(transport.clone()),
             events: EventsResource::new(transport.clone()),
             ext: ExtResource::new(transport.clone()),
+            game_nodes: GameNodesResource::new(transport.clone()),
             health: HealthResource::new(transport.clone()),
             integrations: IntegrationsResource::new(transport.clone()),
             mcp: McpResource::new(transport.clone()),
@@ -115,6 +120,9 @@ impl IgniteClient {
             theme_assets: ThemeAssetsResource::new(transport.clone()),
             traffic: TrafficResource::new(transport.clone()),
             webhooks: WebhooksResource::new(transport.clone()),
+            websites: WebsitesResource::new(transport.clone()),
+            well_known: WellKnownResource::new(transport.clone()),
+            wireguard: WireguardResource::new(transport.clone()),
             transport,
         }
     }

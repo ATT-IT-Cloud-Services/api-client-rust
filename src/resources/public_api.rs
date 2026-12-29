@@ -282,6 +282,86 @@ impl PublicApiResource {
     ) -> Result<Value, IgniteError> {
         self.transport.get("/public/tenant", query).await
     }
+
+    /// Generated `GET /public/cancellation`.
+    pub async fn get_cancellation(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/cancellation", query).await
+    }
+
+    /// Generated `POST /public/invoice-recipient/confirm`.
+    pub async fn invoice_recipient_confirm(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/public/invoice-recipient/confirm", body).await
+    }
+
+    /// Generated `GET /public/knowledge-base`.
+    pub async fn knowledge_base(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/knowledge-base", query).await
+    }
+
+    /// Generated `GET /public/looking-glass`.
+    pub async fn looking_glass(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/looking-glass", query).await
+    }
+
+    /// Generated `POST /public/looking-glass`.
+    pub async fn post_looking_glass(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.post("/public/looking-glass", body).await
+    }
+
+    /// Generated `GET /public/offer-rounds`.
+    pub async fn offer_rounds(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/offer-rounds", query).await
+    }
+
+    /// Generated `GET /public/platform-stats`.
+    pub async fn platform_stats(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/platform-stats", query).await
+    }
+
+    /// Generated `GET /public/reseller-program`.
+    pub async fn reseller_program(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/reseller-program", query).await
+    }
+
+    /// Generated `GET /public/status`.
+    pub async fn status(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/status", query).await
+    }
+
+    /// Generated `GET /public/trial-products`.
+    pub async fn trial_products(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/public/trial-products", query).await
+    }
     // </generated-openapi>
 
 }

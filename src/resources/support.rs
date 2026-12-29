@@ -52,7 +52,7 @@ impl SupportResource {
     ) -> Result<SuccessResponse, IgniteError> {
         self.transport
             .post(
-                &format!("/tickets/{ticket_id}/messages"),
+                &format!("/tickets/{ticket_id}"),
                 Some(serde_json::to_value(ReplyTicketRequest {
                     content: content.to_string(),
                 })?),
@@ -145,6 +145,17 @@ impl SupportResource {
         query: Option<HashMap<String, String>>,
     ) -> Result<Value, IgniteError> {
         self.transport.get("/tickets/share-candidates", query).await
+    }
+
+    /// Generated `GET /tickets/[id]/attachments/[attachmentId]`.
+    pub async fn attachments(
+        &self,
+        id: &str,
+        attachment_id: &str,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        let path = format!("/tickets/{}/attachments/{}", encode_path(id), encode_path(attachment_id));
+        self.transport.get(&path, query).await
     }
     // </generated-openapi>
 }

@@ -1,6 +1,6 @@
 [package]
 name = "ignite-api-client"
-version = "3.0.5"
+version = "3.1.0"
 edition = "2021"
 description = "Official ignite API client"
 license-file = "LICENSE.md"
