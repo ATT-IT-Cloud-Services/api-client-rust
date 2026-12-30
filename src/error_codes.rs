@@ -45,6 +45,7 @@ pub const ADDRESS_ID_IS_REQUIRED: &str = "addressIdIsRequired";
 pub const ADDRESS_IS_OUTSIDE_OF_YOUR_ASSIGNED_IPV6_SUBNET: &str = "addressIsOutsideOfYourAssignedIpv6Subnet";
 pub const ADDRESS_NOT_FOUND: &str = "addressNotFound";
 pub const ADDRESS_VALIDATION_FAILED: &str = "addressValidationFailed";
+pub const ADJUSTMENT_REASON_TOO_SHORT: &str = "adjustmentReasonTooShort";
 pub const ADMIN_ACCESS_REQUIRED: &str = "adminAccessRequired";
 pub const ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED: &str = "adminAccountsCannotBeSelfDeleted";
 pub const ADMIN_API_TOKEN_EXPIRY_INVALID: &str = "adminApiTokenExpiryInvalid";
@@ -201,6 +202,7 @@ pub const BACKUP_UPGRADE_ONLY_INCREASES: &str = "backupUpgradeOnlyIncreases";
 pub const BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER: &str = "backupsNotSupportedForThisProvider";
 pub const BALANCE_MUST_BE_A_VALID_NUMBER: &str = "balanceMustBeAValidNumber";
 pub const BALANCE_MUST_BE_A_VALID_NUMBER2: &str = "balanceMustBeAValidNumber2";
+pub const BALANCE_WOULD_BE_NEGATIVE: &str = "balanceWouldBeNegative";
 pub const BIC_INVALID: &str = "bicInvalid";
 pub const BIC_REQUIRED: &str = "bicRequired";
 pub const BILLING_ADDRESS_IS_REQUIRED: &str = "billingAddressIsRequired";
@@ -722,6 +724,7 @@ pub const DATA_EXPORT_NOT_FOUND: &str = "dataExportNotFound";
 pub const DATA_EXPORT_NOT_READY: &str = "dataExportNotReady";
 pub const DATA_EXPORT_SCOPE_INVALID: &str = "dataExportScopeInvalid";
 pub const DATA_SWITCH_ALREADY_OPEN: &str = "dataSwitchAlreadyOpen";
+pub const DATA_SWITCH_DOWNLOAD_INVALID: &str = "dataSwitchDownloadInvalid";
 pub const DATA_SWITCH_NOT_CANCELLABLE: &str = "dataSwitchNotCancellable";
 pub const DATA_SWITCH_NOT_FOUND: &str = "dataSwitchNotFound";
 pub const DATA_SWITCH_RECEIPT_NOT_READY: &str = "dataSwitchReceiptNotReady";
@@ -1505,6 +1508,8 @@ pub const INVOICE_BILLING_IN_USE: &str = "invoiceBillingInUse";
 pub const INVOICE_BILLING_NOT_ACTIVE: &str = "invoiceBillingNotActive";
 pub const INVOICE_DELIVERY_FAILED: &str = "invoiceDeliveryFailed";
 pub const INVOICE_DELIVERY_NO_RECIPIENT: &str = "invoiceDeliveryNoRecipient";
+pub const INVOICE_DISCOUNT_INVALID: &str = "invoiceDiscountInvalid";
+pub const INVOICE_DISCOUNT_ONLY_OPEN: &str = "invoiceDiscountOnlyOpen";
 pub const INVOICE_HANDED_TO_COLLECTION: &str = "invoiceHandedToCollection";
 pub const INVOICE_HAS_NO_LINKED_LEXWARE_DOCUMENT: &str = "invoiceHasNoLinkedLexwareDocument";
 pub const INVOICE_NOT_FOUND: &str = "invoiceNotFound";
@@ -2881,6 +2886,9 @@ pub const YOU_HAVE_NO_PERMISSION_FOR_THIS_SERVICE: &str = "youHaveNoPermissionFo
 pub const YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT: &str = "yourAccountHasBeenSuspendedPleaseContactSupport";
 pub const YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER: &str = "yourEmailIsNotAuthorizedForThisOffer";
 pub const ZONE_HANDLE_NOT_SUPPORTED: &str = "zoneHandleNotSupported";
+pub const SETUP_IDENTITY_INCOMPLETE: &str = "setupIdentityIncomplete";
+pub const SETUP_STEP_UNKNOWN: &str = "setupStepUnknown";
+pub const SETUP_STEP_NOT_REVIEWABLE: &str = "setupStepNotReviewable";
 
 pub const ALL_API_ERROR_CODES: &[&str] = &[
     A_COMPLETE_ADDRESS_IS_REQUIRED,
@@ -2927,6 +2935,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     ADDRESS_IS_OUTSIDE_OF_YOUR_ASSIGNED_IPV6_SUBNET,
     ADDRESS_NOT_FOUND,
     ADDRESS_VALIDATION_FAILED,
+    ADJUSTMENT_REASON_TOO_SHORT,
     ADMIN_ACCESS_REQUIRED,
     ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED,
     ADMIN_API_TOKEN_EXPIRY_INVALID,
@@ -3083,6 +3092,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER,
     BALANCE_MUST_BE_A_VALID_NUMBER,
     BALANCE_MUST_BE_A_VALID_NUMBER2,
+    BALANCE_WOULD_BE_NEGATIVE,
     BIC_INVALID,
     BIC_REQUIRED,
     BILLING_ADDRESS_IS_REQUIRED,
@@ -3604,6 +3614,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     DATA_EXPORT_NOT_READY,
     DATA_EXPORT_SCOPE_INVALID,
     DATA_SWITCH_ALREADY_OPEN,
+    DATA_SWITCH_DOWNLOAD_INVALID,
     DATA_SWITCH_NOT_CANCELLABLE,
     DATA_SWITCH_NOT_FOUND,
     DATA_SWITCH_RECEIPT_NOT_READY,
@@ -4387,6 +4398,8 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     INVOICE_BILLING_NOT_ACTIVE,
     INVOICE_DELIVERY_FAILED,
     INVOICE_DELIVERY_NO_RECIPIENT,
+    INVOICE_DISCOUNT_INVALID,
+    INVOICE_DISCOUNT_ONLY_OPEN,
     INVOICE_HANDED_TO_COLLECTION,
     INVOICE_HAS_NO_LINKED_LEXWARE_DOCUMENT,
     INVOICE_NOT_FOUND,
@@ -5763,4 +5776,7 @@ pub const ALL_API_ERROR_CODES: &[&str] = &[
     YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT,
     YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER,
     ZONE_HANDLE_NOT_SUPPORTED,
+    SETUP_IDENTITY_INCOMPLETE,
+    SETUP_STEP_UNKNOWN,
+    SETUP_STEP_NOT_REVIEWABLE,
 ];
