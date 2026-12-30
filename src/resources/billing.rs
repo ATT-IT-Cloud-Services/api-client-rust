@@ -445,6 +445,30 @@ impl BillingResource {
         let path = format!("/invoices/{}/e-invoice", encode_path(id));
         self.transport.get(&path, query).await
     }
+
+    /// Generated `PATCH /account/reseller`.
+    pub async fn update_reseller(
+        &self,
+        body: Option<Value>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.patch("/account/reseller", body).await
+    }
+
+    /// Generated `GET /account/reseller/prices`.
+    pub async fn reseller_prices(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/reseller/prices", query).await
+    }
+
+    /// Generated `GET /account/reseller/revenue`.
+    pub async fn reseller_revenue(
+        &self,
+        query: Option<HashMap<String, String>>,
+    ) -> Result<Value, IgniteError> {
+        self.transport.get("/account/reseller/revenue", query).await
+    }
     // </generated-openapi>
 }
 
